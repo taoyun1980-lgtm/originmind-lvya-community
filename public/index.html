@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OriginMind · 旅芽（Open-Core 开源社区版）</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --brand: #111827;
+      --accent: #0f766e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; display: flex; min-height: 100vh; }
+    aside { width: 236px; background: #fff; border-right: 1px solid var(--line); padding: 20px 14px; display: flex; flex-direction: column; gap: 6px; }
+    .logo { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; padding: 4px 10px; }
+    .logo-sub { font-size: 11px; color: var(--muted); padding: 0 10px 14px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+    .nav-btn { width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; color: #374151; cursor: pointer; font-weight: 500; }
+    .nav-btn.active { background: #111827; color: #fff; }
+    .nav-btn:hover:not(.active) { background: #f3f4f6; }
+    .cloud-box { margin-top: auto; padding: 12px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12px; line-height: 1.55; color: #475569; }
+    .cloud-box a { display: inline-block; margin-top: 8px; color: #0f766e; font-weight: 600; text-decoration: none; }
+    main { flex: 1; padding: 28px 34px; max-width: 1100px; }
+    h1 { font-size: 21px; font-weight: 700; margin-bottom: 4px; }
+    .sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    input, textarea, select { width: 100%; border: 1px solid #d1d5db; border-radius: 9px; padding: 8px 10px; font-size: 13px; font-family: inherit; outline: none; }
+    input:focus, textarea:focus { border-color: #111827; }
+    .btn { border: 0; border-radius: 9px; padding: 9px 15px; font-size: 13px; font-weight: 600; cursor: pointer; background: #111827; color: #fff; }
+    .btn-ghost { background: #fff; color: #374151; border: 1px solid #d1d5db; }
+    .kpi { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
+    .item-row { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .item-row:last-child { border-bottom: 0; }
+    .pill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #ecfdf5; color: #047857; font-weight: 600; }
+    pre { white-space: pre-wrap; font-family: inherit; font-size: 13.5px; line-height: 1.7; background: #f9fafb; border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="logo">OriginMind · 旅芽</div>
+    <div class="logo-sub">Open-Core 开源社区版 v1.0</div>
+    <button class="nav-btn active" onclick="switchTab('quote', this)">七项成本报价 & 团单</button>
+    <button class="nav-btn" onclick="switchTab('leads', this)">CRM 客户线索</button>
+    <button class="nav-btn" onclick="switchTab('roadbooks', this)">专属 H5 路书</button>
+    <button class="nav-btn" onclick="switchTab('ai', this)">AI 行程问答（BYOK）</button>
+    <div class="cloud-box">
+      <strong>需要完整旅企全链路？</strong><br />
+      一句话多步演练、5套高定路书皮肤、小红书自动配图、四岗权限与财务关账尽在云端版（含永久免费额度）。
+      <a href="https://api.theboyboy.com/travel/intro.html" target="_blank" rel="noopener">免费体验云端版 →</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- 1. 7-Item Cost Quote & Orders -->
+    <section id="panel-quote" class="panel active">
+      <h1>七项成本与真实售价毛利报价器</h1>
+      <p class="sub">采用精准售价毛利公式：总售价 = 七项总成本 ÷ (1 − 毛利率)，告别毛利算错亏钱。</p>
+      <div class="card">
+        <div class="grid3" style="margin-bottom:12px">
+          <div><label>客户称呼</label><input id="q-name" value="林女士（与妈妈）" /></div>
+          <div><label>目的地</label><input id="q-dest" value="巴塞罗那 + 锡切斯" /></div>
+          <div><label>出行人数</label><input id="q-people" type="number" min="1" value="2" oninput="recalc()" /></div>
+        </div>
+        <div class="grid3" style="margin-bottom:12px">
+          <div><label>大交通/火车 (¥)</label><input id="c-transport" type="number" value="1200" oninput="recalc()" /></div>
+          <div><label>当地专车 (¥)</label><input id="c-vehicle" type="number" value="5400" oninput="recalc()" /></div>
+          <div><label>酒店住宿 (¥)</label><input id="c-hotel" type="number" value="11200" oninput="recalc()" /></div>
+          <div><label>景点门票 (¥)</label><input id="c-tickets" type="number" value="1800" oninput="recalc()" /></div>
+          <div><label>特色餐食 (¥)</label><input id="c-meals" type="number" value="2400" oninput="recalc()" /></div>
+          <div><label>司导服务 (¥)</label><input id="c-guide" type="number" value="1600" oninput="recalc()" /></div>
+          <div><label>保险及其他 (¥)</label><input id="c-other" type="number" value="400" oninput="recalc()" /></div>
+          <div><label>目标售价毛利率 (%)</label><input id="q-margin" type="number" min="0" max="80" value="20" oninput="recalc()" /></div>
+          <div><label>出发日期</label><input id="q-date" type="date" value="2027-05-01" /></div>
+        </div>
+        <div class="grid3" style="background:#f9fafb;padding:14px;border-radius:12px;border:1px solid var(--line);margin-bottom:14px">
+          <div><div style="font-size:12px;color:var(--muted)">七项核定总成本</div><div class="kpi" id="r-cost">¥24,000</div></div>
+          <div><div style="font-size:12px;color:var(--muted)">含毛利总售价（预计毛利）</div><div class="kpi" id="r-total" style="color:#0f766e">¥30,000</div></div>
+          <div><div style="font-size:12px;color:var(--muted)">人均参考报价</div><div class="kpi" id="r-per">¥15,000</div></div>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn" onclick="createOrder()">确认生成团单（入 SQLite 台账）</button>
+          <button class="btn btn-ghost" onclick="copyWechatQuote()">复制微信报价话术</button>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:8px">已落库团单台账</div>
+        <div id="orders-list" style="font-size:13px;color:var(--muted)">加载中…</div>
+      </div>
+    </section>
+
+    <!-- 2. CRM Leads -->
+    <section id="panel-leads" class="panel">
+      <h1>CRM 客户线索台账</h1>
+      <p class="sub">把散落在微信里的客户需求沉淀到本地 SQLite，随时跟进。</p>
+      <div class="card">
+        <div class="grid3" style="margin-bottom:10px">
+          <div><label>客户称呼 *</label><input id="l-name" placeholder="例如：陈先生一家" /></div>
+          <div><label>目的地 *</label><input id="l-dest" placeholder="例如：云南大理+丽江" /></div>
+          <div><label>出行人数</label><input id="l-people" type="number" min="1" value="2" /></div>
+        </div>
+        <div class="grid2" style="margin-bottom:10px">
+          <div><label>出行时间与天数</label><input id="l-dates" placeholder="例如：5月1日 · 6天5晚" /></div>
+          <div><label>参考预算</label><input id="l-budget" placeholder="例如：人均 ¥8,000" /></div>
+        </div>
+        <div style="margin-bottom:12px"><label>核心需求备注</label><textarea id="l-notes" rows="2" placeholder="例如：亲子慢游、不赶早、住洱海景房"></textarea></div>
+        <button class="btn" onclick="addLead()">新增客户线索</button>
+      </div>
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:8px">线索列表</div>
+        <div id="leads-list">加载中…</div>
+      </div>
+    </section>
+
+    <!-- 3. Roadbooks -->
+    <section id="panel-roadbooks" class="panel">
+      <h1>基础版 H5 专属路书生成器</h1>
+      <p class="sub">生成手机端免登录 H5 路书链接，直接发微信给客人预览（云端专业版支持 5 套高定皮肤、去水印换自家 Logo 与客户回传闭环）。</p>
+      <div class="card">
+        <div class="grid2" style="margin-bottom:10px">
+          <div><label>路书标题 *</label><input id="rb-title" placeholder="例如：和妈妈去看海 · 巴塞罗那七日慢游" /></div>
+          <div><label>目的地 *</label><input id="rb-dest" placeholder="例如：巴塞罗那 + 锡切斯" /></div>
+          <div><label>旅行社/工作室名</label><input id="rb-agency" value="拾光定制旅行" /></div>
+          <div><label>参考预算文案</label><input id="rb-price" placeholder="例如：人均 ¥15,000（不含机票）" /></div>
+        </div>
+        <div style="margin-bottom:10px"><label>卷首语</label><textarea id="rb-foreword" rows="2" placeholder="写给客人的行程开场白…"></textarea></div>
+        <button class="btn" onclick="createRoadbook()">生成 H5 路书链接</button>
+      </div>
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:8px">已生成 H5 路书</div>
+        <div id="rb-list">加载中…</div>
+      </div>
+    </section>
+
+    <!-- 4. BYOK AI -->
+    <section id="panel-ai" class="panel">
+      <h1>AI 行程顾问（BYOK 自备 Key 单轮模式）</h1>
+      <p class="sub">社区版支持填入您自己的 DeepSeek / 通义千问 / OpenAI 兼容 API Key；如需免配置、一句话串联建档+报价+路书+小红书多步演练，请使用云端免费/专业版。</p>
+      <div class="card">
+        <div class="grid3" style="margin-bottom:10px">
+          <div><label>API Base URL</label><input id="ai-base" value="https://api.deepseek.com/v1" /></div>
+          <div><label>Model</label><input id="ai-model" value="deepseek-chat" /></div>
+          <div><label>API Key（仅当前请求使用，不落盘）</label><input id="ai-key" type="password" placeholder="sk-..." /></div>
+        </div>
+        <div style="margin-bottom:10px">
+          <label>粘贴客户微信需求</label>
+          <textarea id="ai-prompt" rows="3" placeholder="例如：林女士带妈妈 2 人去巴塞罗那 7 天 6 晚，不含机票人均 1.5 万，妈妈喜欢海不想太赶，请给一个慢游框架。"></textarea>
+        </div>
+        <button class="btn" id="ai-btn" onclick="askAi()">发送单轮咨询</button>
+      </div>
+      <div class="card" id="ai-out-wrap" style="display:none">
+        <div style="font-weight:700;margin-bottom:8px">AI 行程建议</div>
+        <pre id="ai-out"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'))
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'))
+      document.getElementById('panel-' + id).classList.add('active')
+      btn.classList.add('active')
+    }
+    const fmt = (n) => '¥' + Math.round(Number(n) || 0).toLocaleString('zh-CN')
+    function getQuoteInput() {
+      return {
+        customerName: document.getElementById('q-name').value.trim(),
+        destination: document.getElementById('q-dest').value.trim(),
+        headcount: Number(document.getElementById('q-people').value) || 2,
+        marginRate: Number(document.getElementById('q-margin').value) || 20,
+        departureDate: document.getElementById('q-date').value,
+        costs: {
+          transport: Number(document.getElementById('c-transport').value) || 0,
+          vehicle: Number(document.getElementById('c-vehicle').value) || 0,
+          hotel: Number(document.getElementById('c-hotel').value) || 0,
+          tickets: Number(document.getElementById('c-tickets').value) || 0,
+          meals: Number(document.getElementById('c-meals').value) || 0,
+          guide: Number(document.getElementById('c-guide').value) || 0,
+          insuranceOther: Number(document.getElementById('c-other').value) || 0,
+        },
+      }
+    }
+    function recalc() {
+      const q = getQuoteInput()
+      const cost = Object.values(q.costs).reduce((a, b) => a + b, 0)
+      const total = Math.round(cost / (1 - q.marginRate / 100))
+      const per = Math.round(total / Math.max(1, q.headcount))
+      document.getElementById('r-cost').textContent = fmt(cost)
+      document.getElementById('r-total').textContent = `${fmt(total)}（毛利 ${fmt(total - cost)}）`
+      document.getElementById('r-per').textContent = fmt(per)
+    }
+    function copyWechatQuote() {
+      const q = getQuoteInput()
+      const cost = Object.values(q.costs).reduce((a, b) => a + b, 0)
+      const total = Math.round(cost / (1 - q.marginRate / 100))
+      const per = Math.round(total / Math.max(1, q.headcount))
+      const txt = `【${q.destination} 定制报价】\n客户：${q.customerName}（${q.headcount}人）\n参考总价：${fmt(total)}（人均 ${fmt(per)}）\n定金（20%）：${fmt(total * 0.2)}\n—— 由 OriginMind · 旅芽报价台生成`
+      navigator.clipboard?.writeText(txt)
+      alert('已复制微信报价话术！')
+    }
+    async function createOrder() {
+      const r = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(getQuoteInput()) })
+      if (!r.ok) return alert((await r.json()).error || '创建失败')
+      loadAll()
+    }
+    async function addLead() {
+      const payload = {
+        customerName: document.getElementById('l-name').value,
+        destination: document.getElementById('l-dest').value,
+        headcount: Number(document.getElementById('l-people').value) || 2,
+        travelDates: document.getElementById('l-dates').value,
+        budget: document.getElementById('l-budget').value,
+        notes: document.getElementById('l-notes').value,
+      }
+      const r = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      if (!r.ok) return alert((await r.json()).error || '保存失败')
+      document.getElementById('l-name').value = ''
+      document.getElementById('l-dest').value = ''
+      document.getElementById('l-notes').value = ''
+      loadAll()
+    }
+    async function createRoadbook() {
+      const payload = {
+        title: document.getElementById('rb-title').value,
+        destination: document.getElementById('rb-dest').value,
+        agencyName: document.getElementById('rb-agency').value,
+        priceLabel: document.getElementById('rb-price').value,
+        foreword: document.getElementById('rb-foreword').value,
+        days: [{ day: 1, title: '抵达目的地 · 舒缓适应', desc: '专车接机入住精选酒店，傍晚自由漫步。' }],
+        includes: ['全程独立专车与中文司导', '精选酒店含双早'],
+        excludes: ['往返国际机票', '个人自由消费'],
+      }
+      const r = await fetch('/api/roadbooks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      if (!r.ok) return alert((await r.json()).error || '生成失败')
+      document.getElementById('rb-title').value = ''
+      loadAll()
+    }
+    async function askAi() {
+      const btn = document.getElementById('ai-btn')
+      btn.disabled = true
+      btn.textContent = '思考中…'
+      try {
+        const r = await fetch('/api/ai/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            baseUrl: document.getElementById('ai-base').value,
+            model: document.getElementById('ai-model').value,
+            apiKey: document.getElementById('ai-key').value,
+            prompt: document.getElementById('ai-prompt').value,
+          }),
+        })
+        const d = await r.json()
+        document.getElementById('ai-out-wrap').style.display = 'block'
+        document.getElementById('ai-out').textContent = r.ok ? d.reply : '提示：' + (d.error || '请求失败')
+      } finally {
+        btn.disabled = false
+        btn.textContent = '发送单轮咨询'
+      }
+    }
+    async function loadAll() {
+      const [l, o, rb] = await Promise.all([
+        fetch('/api/leads').then((r) => r.json()),
+        fetch('/api/orders').then((r) => r.json()),
+        fetch('/api/roadbooks').then((r) => r.json()),
+      ])
+      document.getElementById('leads-list').innerHTML =
+        (l.leads || []).map((x) => `<div class="item-row"><div><strong>${x.customer_name}</strong> · ${x.destination}（${x.headcount}人）<div style="font-size:12px;color:var(--muted);margin-top:2px">${x.travel_dates || ''} ${x.budget || ''} · ${x.notes || ''}</div></div><span class="pill">${x.status}</span></div>`).join('') || '暂无线索'
+      document.getElementById('orders-list').innerHTML =
+        (o.orders || []).map((x) => `<div class="item-row"><div><strong>${x.id}</strong> · ${x.customer_name} · ${x.destination}<div style="font-size:12px;color:var(--muted);margin-top:2px">合同 ${fmt(x.contract_amount)} / 成本 ${fmt(x.cost_total)} / 应收定金 ${fmt(x.deposit_due)}</div></div><span class="pill">${x.status}</span></div>`).join('') || '暂无团单，可在上方报价器一键生成'
+      document.getElementById('rb-list').innerHTML =
+        (rb.roadbooks || []).map((x) => `<div class="item-row"><div><strong>${x.title}</strong> · ${x.destination}<div style="font-size:12px;color:var(--muted);margin-top:2px">${x.agency_name} · 浏览 ${x.views} 次</div></div><a href="/p/${x.slug}" target="_blank" style="color:#0f766e;font-weight:600;text-decoration:none;font-size:13px">预览 H5 路书 →</a></div>`).join('') || '暂无路书'
+    }
+    recalc()
+    loadAll()
+  </script>
+</body>
+</html>

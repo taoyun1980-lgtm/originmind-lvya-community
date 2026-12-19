@@ -1,0 +1,18 @@
+{
+  "name": "originmind-lvya-community",
+  "version": "1.0.0",
+  "description": "OriginMind · 旅芽（Open-Core 开源社区版）— 面向精品定制旅行社与独立定制师的轻量对话式 ERP + CRM + 七项报价 + H5 路书工作台",
+  "type": "module",
+  "private": false,
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node --watch server/index.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

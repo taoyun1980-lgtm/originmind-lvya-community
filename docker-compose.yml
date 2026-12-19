@@ -1,0 +1,16 @@
+services:
+  lvya-community:
+    build: .
+    container_name: originmind-lvya-community
+    ports:
+      - "3090:3090"
+    environment:
+      - PORT=3090
+      - LVYA_DATA_DIR=/app/data
+      # 可选：填写您自己的 OpenAI 兼容 API Key（DeepSeek / 通义千问 / OpenAI）
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://api.deepseek.com/v1}
+      - OPENAI_MODEL=${OPENAI_MODEL:-deepseek-chat}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
