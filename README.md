@@ -44,7 +44,7 @@
 
 **「OriginMind · 旅芽」** 用极简对话重构定制游全链路——让软件退到幕后，把时间还给真正有温度的行程打磨与客户陪伴。
 
-<img src="./docs/assets/workflow-architecture.png" alt="OriginMind · 旅芽 全链路业务与安全架构图" width="100%" />
+<img src="./docs/assets/workflow-architecture-v2.png" alt="OriginMind · 旅芽 全链路业务与安全架构图" width="100%" />
 
 ---
 
