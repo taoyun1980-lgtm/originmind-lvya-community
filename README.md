@@ -9,7 +9,7 @@
 
 <br/>
 
-<img src="./docs/assets/brand-film-preview.gif" alt="OriginMind · 旅芽 品牌宣传片预览" width="760" />
+<img src="./docs/assets/brand-film-preview.gif" alt="OriginMind · 旅芽 AI 助手：微信截图与一句话需求实时拆解建线索、算七项报价与出路书" width="900" />
 
 </div>
 
