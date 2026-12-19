@@ -15,17 +15,24 @@
 
 ---
 
-## 界面实拍预览
+## 旗舰功能实拍预览
+
+### 1. AI 助手「一句话多步演练」工作台（云端版核心能力 · 含永久免费额度）
+把客户的一句微信需求丢进对话框，AI 自动拆解 **建线索 → 核定七项成本毛利报价 → 生成专属路书** 3 步演练计划，**确认前不写库、每步可微调/急停**，右侧实时同步待核对产出与微信回复话术：
+
+<img src="./docs/assets/pro-ai-agent.png" alt="OriginMind · 旅芽 AI 助手多步演练工作台" width="100%" />
+
+### 2. 高定专属 H5 路书（云端版） & 七项成本毛利报价台（开源社区版内置）
 
 <table>
   <tr>
-    <td width="68%" align="center">
+    <td width="64%" align="center">
       <img src="./docs/assets/workbench-quote.png" alt="七项成本与真实售价毛利报价器" />
-      <br/><sub><b>七项成本与真实售价毛利报价器</b>（自动规避加价率误算）</sub>
+      <br/><sub><b>开源社区版 · 七项成本与真实售价毛利报价器</b>（本地即开即用，杜绝加价率误算）</sub>
     </td>
-    <td width="32%" align="center">
-      <img src="./docs/assets/roadbook-mobile.png" alt="手机端免登录 H5 专属路书" />
-      <br/><sub><b>免登录 H5 专属路书</b>（微信直发预览）</sub>
+    <td width="36%" align="center">
+      <img src="./docs/assets/pro-luxury-roadbook.png" alt="云端版高定 H5 专属路书" />
+      <br/><sub><b>云端版 · 高定免登录 H5 专属路书</b>（5 套视觉皮肤 · 付费版去水印换自家 Logo）</sub>
     </td>
   </tr>
 </table>
