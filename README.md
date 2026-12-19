@@ -5,7 +5,7 @@
 **极简对话，统筹旅企运营全链路**  
 面向精品定制旅行社与独立定制师的轻量 **ERP + CRM + 七项成本毛利报价 + H5 路书** 工作台
 
-[🌐 免费在线体验云端版（无需部署）](https://api.theboyboy.com/travel/intro.html) · [English README](./README_EN.md) · [快速启动](#-5-分钟快速启动)
+[🌐 免费在线体验云端版（无需部署）](https://api.theboyboy.com/travel/intro.html) · [🚀 5 分钟快速启动](#-5-分钟快速启动)
 
 </div>
 
