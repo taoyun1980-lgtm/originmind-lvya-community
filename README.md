@@ -7,7 +7,28 @@
 
 [🌐 免费在线体验云端版（无需部署）](https://api.theboyboy.com/travel/intro.html) · [🚀 5 分钟快速启动](#-5-分钟快速启动)
 
+<br/>
+
+<img src="./docs/assets/brand-film-preview.gif" alt="OriginMind · 旅芽 品牌宣传片预览" width="760" />
+
 </div>
+
+---
+
+## 界面实拍预览
+
+<table>
+  <tr>
+    <td width="68%" align="center">
+      <img src="./docs/assets/workbench-quote.png" alt="七项成本与真实售价毛利报价器" />
+      <br/><sub><b>七项成本与真实售价毛利报价器</b>（自动规避加价率误算）</sub>
+    </td>
+    <td width="32%" align="center">
+      <img src="./docs/assets/roadbook-mobile.png" alt="手机端免登录 H5 专属路书" />
+      <br/><sub><b>免登录 H5 专属路书</b>（微信直发预览）</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
