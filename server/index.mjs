@@ -221,7 +221,7 @@ function renderCommunityRoadbookHtml(rb) {
       </div>
     </section>
     <div class="foot">${escapeHtml(rb.agency_name)} · 专属定制顾问：${escapeHtml(rb.advisor_name)} ${escapeHtml(rb.advisor_contact)}</div>
-    <a class="wm" href="https://api.theboyboy.com/travel/intro.html" target="_blank" rel="noopener">
+    <a class="wm" href="https://www.theboyboy.com/" target="_blank" rel="noopener">
       <span>由 <strong>OriginMind · 旅芽</strong> 开源社区版生成</span>
       <span class="cta">体验云端 Pro 版 →</span>
     </a>

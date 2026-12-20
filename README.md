@@ -7,7 +7,7 @@
 *告别繁复 ERP 表单——把客户微信需求放进对话框，串联客户沉淀、七项成本毛利报价、高定 H5 路书与社媒获客。*
 
 <p>
-  <a href="https://api.theboyboy.com/travel/intro.html"><img src="https://img.shields.io/badge/云端体验-永久免费版_¥0-0f766e?style=flat-square" alt="免费云端体验" /></a>
+  <a href="https://www.theboyboy.com/"><img src="https://img.shields.io/badge/云端体验-永久免费版_¥0-0f766e?style=flat-square" alt="免费云端体验" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-111827?style=flat-square" alt="Apache-2.0" /></a>
   <img src="https://img.shields.io/badge/Node.js-%E2%89%A5_22.5-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 22.5+" />
   <img src="https://img.shields.io/badge/Storage-SQLite_WAL_%E9%9B%B6%E5%A4%96%E9%83%A8%E4%BE%9D%E8%B5%96-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite WAL" />
@@ -15,7 +15,7 @@
 </p>
 
 <p>
-  <a href="https://api.theboyboy.com/travel/intro.html"><b>🌐 免费在线体验云端版（0 部署）</b></a>
+  <a href="https://www.theboyboy.com/"><b>🌐 免费在线体验云端版（0 部署）</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="#-5-分钟极速启动"><b>🚀 5 分钟本地启动</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -90,7 +90,7 @@
 ## 📊 开源社区版 vs 官方云端版
 
 本仓库为 **Open-Core 开源社区版（Apache-2.0）**，零外部数据库依赖、5 秒可本地运行，适合个人定制师、独立开发者体验与二次开发。  
-如果你不想折腾服务器、域名和 API Key，官方云端版已开放 **¥0 永久免费体验版（含月度免费 AI 额度）**：👉 **[点击免费申请云端体验空间](https://api.theboyboy.com/travel/intro.html)**
+如果你不想折腾服务器、域名和 API Key，官方云端版已开放 **¥0 永久免费体验版（含月度免费 AI 额度）**：👉 **[点击免费申请云端体验空间](https://www.theboyboy.com/)**
 
 | 能力维度 | 开源社区版（本仓库 · 自部署） | 官方云端版（免费版 / 工作室版 / 企业版） |
 | :--- | :---: | :---: |
@@ -146,7 +146,7 @@ docker compose up -d
 
 ## 🤝 交流、合作与支持
 
-- **免费云端体验 / 官网**：https://api.theboyboy.com/travel/intro.html
+- **免费云端体验 / 官网**：https://www.theboyboy.com/
 - **商务合作 / 私有化部署 / 行业代理**：`contact@originmindtech.com`
 - **问题反馈与建议**：欢迎直接提交 [GitHub Issue](https://github.com/taoyun1980-lgtm/originmind-lvya-community/issues)
 
