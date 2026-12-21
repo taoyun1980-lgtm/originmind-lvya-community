@@ -1,7 +1,7 @@
 {
   "name": "originmind-lvya-community",
   "version": "1.0.0",
-  "description": "OriginMind · 旅芽（Open-Core 开源社区版）— 面向精品定制旅行社与独立定制师的轻量对话式 ERP + CRM + 七项报价 + H5 路书工作台",
+  "description": "OriginMind™ · 旅芽（Open-Core 开源社区版）— 旅行社通用 AI 经营工作台（对话式 ERP + CRM + 七项成本报价 + 电子路书 + 社媒获客）",
   "type": "module",
   "private": false,
   "license": "Apache-2.0",

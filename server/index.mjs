@@ -59,7 +59,7 @@ db.exec(`
     days_json TEXT NOT NULL DEFAULT '[]',
     includes_json TEXT NOT NULL DEFAULT '[]',
     excludes_json TEXT NOT NULL DEFAULT '[]',
-    advisor_name TEXT DEFAULT '专属定制师',
+    advisor_name TEXT DEFAULT '专属旅游顾问',
     advisor_contact TEXT DEFAULT '',
     views INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL
@@ -358,7 +358,7 @@ app.post('/api/roadbooks', (req, res) => {
     JSON.stringify(Array.isArray(req.body?.days) ? req.body.days : []),
     JSON.stringify(Array.isArray(req.body?.includes) ? req.body.includes : []),
     JSON.stringify(Array.isArray(req.body?.excludes) ? req.body.excludes : []),
-    String(req.body?.advisorName || '专属定制师').trim(),
+    String(req.body?.advisorName || '专属旅游顾问').trim(),
     String(req.body?.advisorContact || '').trim(),
     now
   )
